@@ -1,0 +1,22 @@
+# Quarto cache and project files
+.quarto/
+_quarto_cache/
+_cache/
+
+# Quarto build output directories
+# Note: do not ignore .html files globally (see negations below)
+_site/
+_book/
+
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+
+# renv
+renv/library/
+renv/staging/
+
+# Keep HTML files tracked
+!*.html
+!**/*.html

@@ -1,0 +1,22 @@
+---
+title: "Exploring Storms"
+author: "SakithyanM"
+format: html
+execute:
+  echo: false
+---
+
+```{r setup}
+suppressPackageStartupMessages(library(tidyverse))
+```
+
+```{r plot-storms}
+storms %>%
+  count(year) %>%
+  ggplot(aes(x = year, y = n)) +
+  geom_col() +
+  labs(title = "Number of named storms per year",
+       x = "Year",
+       y = "Number of storms") +
+  theme_minimal()
+```
