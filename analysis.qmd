@@ -12,11 +12,23 @@ suppressPackageStartupMessages(library(tidyverse))
 
 ```{r plot-storms}
 storms %>%
-  count(year) %>%
-  ggplot(aes(x = year, y = n)) +
-  geom_col() +
-  labs(title = "Number of named storms per year",
-       x = "Year",
-       y = "Number of storms") +
+  filter(status %in% c("tropical depression", "tropical storm", "hurricane")) %>%
+  count(year, status) %>%
+  ggplot(aes(x = year, y = n, fill = status)) +
+  geom_area(position = "stack", alpha = 0.85) +
+  scale_fill_manual(
+    values = c(
+      "tropical depression" = "#add8e6",
+      "tropical storm" = "#ffa500",
+      "hurricane" = "#8b0000"
+    ),
+    name = "Storm Type",
+    labels = c("tropical depression", "tropical storm", "hurricane")
+  ) +
+  labs(
+    title = "Storm counts per year by type",
+    x = "Year",
+    y = "Number of storms"
+  ) +
   theme_minimal()
 ```
